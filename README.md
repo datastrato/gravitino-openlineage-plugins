@@ -58,6 +58,7 @@ Two plugin variants are provided:
   - Supports physical address in `symlinks` facet (Kafka topic/broker, JDBC URL, Paimon warehouse, Hive metastore URI).
   - Fix: terminal events (COMPLETE/FAIL/ABORT) now emitted correctly via deterministic run ID.
   - Fix: temporary table catalog resolution from dataset name instead of CatalogContext.
+  - Fix: the checkpoint tracking thread now stops when the job ends, so a finished job no longer polls the Flink REST API (`/jobs/{id}/checkpoints`) every tracking interval, and a client JVM (SQL client, `flink run`) can exit after its job finishes. The thread is a daemon thread and also stops on its own once the Flink REST API reports a terminal job state or becomes unreachable. Applies to both the Flink2 and the Flink1 plugin; no configuration change is needed (gravitino-enterprise #4202).
   - Fix: FlinkConfigParser handles dotted Kafka properties correctly.
   - Fix: defensive listener initialization prevents SQL execution failures.
   - Feature: `openlineage.flink.disableCheckpointTracking` to suppress RUNNING events.
